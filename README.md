@@ -26,7 +26,7 @@ there.
 - **Right-click ‹** for settings: hide again automatically (after 3–60 s), open at login, quit.
 
 The settings panel is the same Liquid Glass panel as
-[PomoGlass](https://github.com/keeper24/pomoglass).
+[PomoGlass](https://github.com/unweaver/pomoglass).
 
 ## Requirements
 
