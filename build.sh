@@ -17,6 +17,19 @@ swiftc -O -parse-as-library -swift-version 5 \
   -target "$(uname -m)-apple-macos26.0" \
   HideGlass.swift -o "$APP/Contents/MacOS/$NAME"
 
+# App icon: Icon/HideGlass.icon (Icon Composer format) compiled by Xcode's actool into
+# Assets.car plus a fallback .icns. Its picture is drawn by Icon/render.swift.
+ICON_KEYS=""
+if [[ -d Icon/HideGlass.icon ]]; then
+  if xcrun actool Icon/HideGlass.icon --compile "$APP/Contents/Resources" \
+       --platform macosx --minimum-deployment-target 26.0 --app-icon HideGlass \
+       --output-partial-info-plist build/icon-info.plist >/dev/null 2>build/actool.log; then
+    ICON_KEYS="<key>CFBundleIconName</key><string>HideGlass</string><key>CFBundleIconFile</key><string>HideGlass</string>"
+  else
+    echo "warning: app icon not compiled (see build/actool.log)" >&2
+  fi
+fi
+
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -32,6 +45,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSMinimumSystemVersion</key><string>26.0</string>
   <key>LSUIElement</key><true/>
   <key>NSHighResolutionCapable</key><true/>
+  $ICON_KEYS
 </dict>
 </plist>
 PLIST

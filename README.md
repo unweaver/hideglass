@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/icon.png" alt="HideGlass app icon: a white crossed-out eye on a frosted grey glass square" width="128"></p>
+
 # HideGlass
 
 Hides menu bar icons behind one arrow, for macOS 26 and 27.
